@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<div ref="{{ rootRef }}" sc-camel-on-key-down="{{ onKey }}" style="position: relative; width: {{ w }}; min-width: 0; z-index: {{ z }}; font-family: inherit;">
+  <button type="button" aria-haspopup="listbox" aria-expanded="{{ exp }}" aria-label="{{ ariaLabel }}" disabled="{{ disabled }}" sc-camel-on-click="{{ toggle }}" style="width: 100%; height: 44px; padding: 0 12px; border: 1px solid {{ bd }}; background: {{ bg }}; opacity: {{ op }}; font-family: inherit; font-size: 14px; font-weight: 400; color: #3A4146; display: flex; align-items: center; gap: 8px; cursor: {{ cur }}; text-align: left; border-radius: 0; box-sizing: border-box;" style-hover="background: #EEF0F1;"><span style="flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ label }}</span><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#575F65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; transform: {{ rot }}; transition: transform 200ms ease-out;"><path d="m6 9 6 6 6-6"></path></svg></button>
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+    <div role="listbox" aria-label="{{ ariaLabel }}" style="position: absolute; left: 0; top: 48px; min-width: 100%; max-height: 280px; overflow: auto; z-index: 40; border: 1px solid #B4BBC0; background: #FFFFFF; box-shadow: 0 2px 8px rgba(58,65,70,.16); padding: 4px 0; box-sizing: border-box;">
+      <sc-for list="{{ items }}" as="o" hint-placeholder-count="4"><button type="button" role="option" aria-selected="{{ o.sel }}" sc-camel-on-click="{{ o.pick }}" style="width: 100%; min-height: 40px; padding: 0 12px; border: 0; background: {{ o.bg }}; font-family: inherit; font-size: 14px; font-weight: 400; color: #3A4146; display: flex; align-items: center; gap: 8px; cursor: pointer; text-align: left; white-space: nowrap;" style-hover="background: #F7F8F9;"><span style="flex: 1;">{{ o.label }}</span><sc-if value="{{ o.isSel }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#0080C5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M5 12l5 5 9-10"></path></svg></sc-if></button></sc-for>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;320px&quot;,&quot;height&quot;:&quot;360px&quot;},&quot;value&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;options&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;Array&lt;{v:string,l:string}|string&gt;&quot;},&quot;onChange&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(e:{target:{value:string}})=&gt;void&quot;},&quot;emptyLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;placeholder&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;disabled&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;ariaLabel&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;width&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;100%&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { open: false, hi: -1 };
+  rootRef = React.createRef();
+  componentDidMount() {
+    this._away = e => { if (this.state.open && this.rootRef.current && !this.rootRef.current.contains(e.target)) this.setState({ open: false }); };
+    document.addEventListener('pointerdown', this._away);
+  }
+  componentWillUnmount() { document.removeEventListener('pointerdown', this._away); }
+  opts() {
+    const p = this.props, list = (p.options || []).map(o => (o && typeof o === 'object') ? { v: String(o.v), l: String(o.l) } : { v: String(o), l: String(o) });
+    return p.emptyLabel != null ? [{ v: '', l: p.emptyLabel }].concat(list) : list;
+  }
+  pick(v) { this.setState({ open: false }); if (this.props.onChange) this.props.onChange({ target: { value: v } }); }
+  renderVals() {
+    const p = this.props, s = this.state, list = this.opts(), val = p.value == null ? '' : String(p.value), dis = !!p.disabled;
+    const curO = list.find(o => o.v === val), open = s.open && !dis;
+    return {
+      rootRef: this.rootRef, w: p.width || '100%', z: open ? '30' : 'auto', ariaLabel: p.ariaLabel || '', disabled: dis,
+      open, exp: String(open), rot: open ? 'rotate(180deg)' : 'none', bd: open ? '#0080C5' : '#B4BBC0', bg: dis ? '#F7F8F9' : '#FFFFFF', op: dis ? '.6' : '1', cur: dis ? 'not-allowed' : 'pointer',
+      label: curO ? curO.l : (p.placeholder || ''),
+      toggle: () => { if (!dis) this.setState(x => ({ open: !x.open })); },
+      onKey: e => {
+        if (dis) return;
+        if (e.key === 'Escape') { if (s.open) { e.stopPropagation(); this.setState({ open: false }); } return; }
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const i = list.findIndex(o => o.v === val), j = Math.max(0, Math.min(list.length - 1, i + (e.key === 'ArrowDown' ? 1 : -1))); if (list[j] && j !== i && this.props.onChange) this.props.onChange({ target: { value: list[j].v } }); }
+      },
+      items: list.map(o => { const sel = o.v === val; return { label: o.l, sel: String(sel), isSel: sel, bg: sel ? '#D4EFFC' : '#FFFFFF', pick: () => this.pick(o.v) }; })
+    };
+  }
+}
+</script>
+</body>
+</html>
