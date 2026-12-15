@@ -1,4 +1,4 @@
-# SEPRO Helpdesk Management (v2.11)
+# SEPRO Helpdesk Manager (v2.11)
 
 A static web app for the SEPRO Freshdesk helpdesk: Auto-Assigner, Rule Manager, SLA Reporter, Daily Movement and Staff Directory.
 
