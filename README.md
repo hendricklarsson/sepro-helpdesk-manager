@@ -9,6 +9,18 @@ It runs entirely in the browser. There is no server and no build step. The Fresh
 - **Online:** enable GitHub Pages (Settings → Pages → Source: *GitHub Actions*). The workflow in `.github/workflows/pages.yml` publishes the site on every push to `main`.
 - **Locally:** serve the folder with any static server, for example `python3 -m http.server 8080`, then open http://localhost:8080. Opening `index.html` straight from disk (`file://`) does not work, because the page loads `Dropdown.dc.html` with `fetch`.
 
+## Demo mode (made-up data for testing)
+
+Open the site with `?demo=1` at the end of the address, for example
+https://hendricklarsson.github.io/sepro-helpdesk-management/?demo=1, or click **Try demo data** at the bottom right.
+
+- Every section is filled with fictional data: 8 agents, 5 groups, automatic and manual rules, reference entries, about 140 tickets, SLA history and Daily Movement reports.
+- Freshdesk is faked inside the browser, so Start, Apply, Bulk Update, Search and the SLA report all work with no API key. Nothing is sent to Freshdesk.
+- Demo data is saved separately from real data. Real API keys, rules and history in the same browser are not read or changed.
+- The dark bar at the bottom has **Reset demo data** (start over) and **Exit demo**.
+
+To remove demo mode later, delete `assets/js/demo.js` and its `<script>` line in `index.html`.
+
 ## Layout
 
 | Path | What it is |
@@ -17,6 +29,7 @@ It runs entirely in the browser. There is no server and no build step. The Fresh
 | `Dropdown.dc.html` | Dropdown component, loaded at runtime |
 | `assets/js/sepro-core.js` | Storage, Freshdesk API, rule matching, SLA, OCR |
 | `assets/js/sla-trend.js` | SLA daily trend data and charts |
+| `assets/js/demo.js` | Demo mode: fake data and a fake Freshdesk (`?demo=1`) |
 | `assets/js/dc-runtime.js` | Component runtime (generated, do not edit) |
 | `assets/vendor/` | React 18.3.1 and ReactDOM (production builds) |
 | `assets/fonts/` | Encode Sans and Encode Sans Condensed |
