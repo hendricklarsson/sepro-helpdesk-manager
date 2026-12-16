@@ -1,4 +1,4 @@
-/* SEPRO Helpdesk Management — core logic (storage, Freshdesk API, matching, SLA, OCR). */
+/* SEPRO Helpdesk Manager — core logic (storage, Freshdesk API, matching, SLA, OCR). */
 (function () {
   const LS = { key: 'fd_api_key', domain: 'sepro_fd_domain', config: 'fd_config', rules: 'fd_rules', guide: 'ticket_manager_data', contacts: 'fd_contact_cache', history: 'fd_daily_snapshots', migrated: 'sepro_guide_migrated_v1', v6: 'sepro_rules_v9', log: 'sepro_activity_log' };
   const DEFAULT_DOMAIN = 'sepro.freshdesk.com';

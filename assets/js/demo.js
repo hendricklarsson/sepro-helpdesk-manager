@@ -1,4 +1,4 @@
-/* SEPRO Helpdesk Management — demo mode for live testing.
+/* SEPRO Helpdesk Manager — demo mode for live testing.
  *
  * Open the site with ?demo=1 to use it. In demo mode:
  *  - every localStorage read/write goes to a separate "sepro_demo:" namespace, so real keys, rules and
@@ -13,14 +13,28 @@
   const ON = params.has('demo') && params.get('demo') !== '0';
   const NS = 'sepro_demo:', DEMO_HOST = 'demo.freshdesk.com', SEED_FLAG = 'seeded_v1';
 
-  // ── Entry button when demo mode is off ──
+  // A thin strip at the very top of the page, in the normal flow, so it never covers the app on any screen size.
+  function strip(bg, fg, parts) {
+    const bar = document.createElement('div');
+    bar.setAttribute('data-no-capture', ''); bar.setAttribute('role', 'note');
+    bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;padding:7px 16px;background:' + bg + ';color:' + fg + ';font:13px/1.35 "Encode Sans",Calibri,sans-serif;text-align:center';
+    parts.forEach(x => bar.append(x));
+    document.body.prepend(bar);
+  }
+  function link(label, color, fn) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = label;
+    b.style.cssText = 'background:none;border:0;padding:4px 0;color:' + color + ';font:700 13px/1.35 "Encode Sans",Calibri,sans-serif;cursor:pointer;text-decoration:underline';
+    b.onclick = fn; return b;
+  }
+  const text = html => { const t = document.createElement('span'); t.innerHTML = html; return t; };
+
+  // ── Entry link when demo mode is off: only for people who have not connected Freshdesk yet ──
   if (!ON) {
     document.addEventListener('DOMContentLoaded', () => {
-      const a = document.createElement('a');
-      a.href = '?demo=1'; a.textContent = 'Try demo data';
-      a.title = 'Open the app with made-up data. Your real settings are not touched.';
-      a.style.cssText = 'position:fixed;right:16px;bottom:16px;z-index:9000;background:#FFFFFF;color:#0080C5;border:1px solid #0080C5;padding:8px 14px;font:700 13px/1.2 "Encode Sans",Calibri,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.12)';
-      document.body.appendChild(a);
+      let hasKey = false; try { hasKey = !!(localStorage.getItem('fd_api_key') || '').trim(); } catch (e) {}
+      if (hasKey) return;
+      strip('#E6F2F9', '#3A4146', [text('Just looking? Try every section with made-up data. Your settings are not touched.'),
+        link('Try demo data', '#0080C5', () => { const u = new URL(location.href); u.searchParams.set('demo', '1'); location.href = u.href; })]);
     });
     return;
   }
@@ -279,16 +293,16 @@
 
   if (!ls.get(SEED_FLAG)) seedAll();
 
+  // Ticket links point at the fake Freshdesk: explain instead of opening a page that does not exist.
+  document.addEventListener('click', e => {
+    const a = e.target && e.target.closest && e.target.closest('a[href]');
+    if (a && a.hostname === DEMO_HOST) { e.preventDefault(); e.stopPropagation(); alert('This is a demo ticket, so there is no Freshdesk page for it. With a real API key this link opens the ticket in Freshdesk.'); }
+  }, true);
+
   // ── 6. Banner ──
   document.addEventListener('DOMContentLoaded', () => {
-    const bar = document.createElement('div');
-    bar.setAttribute('data-no-capture', '');
-    bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9000;display:flex;gap:14px;align-items:center;background:#3A4146;color:#FFFFFF;padding:9px 16px;font:13px/1.3 "Encode Sans",Calibri,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);max-width:calc(100vw - 32px);flex-wrap:wrap;justify-content:center';
-    const btn = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.style.cssText = 'background:none;border:0;color:#BFD630;font:700 13px/1.3 inherit;font-family:inherit;cursor:pointer;padding:0;text-decoration:underline'; b.onclick = fn; return b; };
-    const txt = document.createElement('span'); txt.innerHTML = '<b>Demo mode</b> · made-up data, nothing is sent to Freshdesk';
-    bar.append(txt,
-      btn('Reset demo data', () => { if (confirm('Put all demo data back to the start? Only demo data is affected.')) resetDemo(); }),
-      btn('Exit demo', () => { const u = new URL(location.href); u.searchParams.delete('demo'); location.href = u.pathname + (u.search || '') + u.hash; }));
-    document.body.appendChild(bar);
+    strip('#3A4146', '#FFFFFF', [text('<b>Demo mode</b> · made-up data, nothing is sent to Freshdesk'),
+      link('Reset demo data', '#BFD630', () => { if (confirm('Put all demo data back to the start? Only demo data is affected.')) resetDemo(); }),
+      link('Exit demo', '#BFD630', () => { const u = new URL(location.href); u.searchParams.delete('demo'); location.href = u.pathname + u.search + u.hash; })]);
   });
 })();

@@ -1,4 +1,4 @@
-# SEPRO Helpdesk Manager (v2.11)
+# SEPRO Helpdesk Manager (v2.12)
 
 A static web app for the SEPRO Freshdesk helpdesk: Auto-Assigner, Rule Manager, SLA Reporter, Daily Movement and Staff Directory.
 
@@ -12,12 +12,12 @@ It runs entirely in the browser. There is no server and no build step. The Fresh
 ## Demo mode (made-up data for testing)
 
 Open the site with `?demo=1` at the end of the address, for example
-https://hendricklarsson.github.io/sepro-helpdesk-management/?demo=1, or click **Try demo data** at the bottom right.
+https://hendricklarsson.github.io/sepro-helpdesk-management/?demo=1, or click **Try demo data** in the blue strip at the top (shown until an API key is saved).
 
 - Every section is filled with fictional data: 8 agents, 5 groups, automatic and manual rules, reference entries, about 140 tickets, SLA history and Daily Movement reports.
 - Freshdesk is faked inside the browser, so Start, Apply, Bulk Update, Search and the SLA report all work with no API key. Nothing is sent to Freshdesk.
 - Demo data is saved separately from real data. Real API keys, rules and history in the same browser are not read or changed.
-- The dark bar at the bottom has **Reset demo data** (start over) and **Exit demo**.
+- The dark strip at the top has **Reset demo data** (start over) and **Exit demo**.
 
 To remove demo mode later, delete `assets/js/demo.js` and its `<script>` line in `index.html`.
 
@@ -35,6 +35,12 @@ To remove demo mode later, delete `assets/js/demo.js` and its `<script>` line in
 | `assets/fonts/` | Encode Sans and Encode Sans Condensed |
 
 Tesseract.js (SLA screenshot OCR) and html2canvas (copy as image) are loaded from a CDN on first use.
+
+## v2.12 changes
+
+- Renamed to SEPRO Helpdesk Manager.
+- Rule Manager: Upload, Download and Add buttons wrap on phones instead of running off the screen.
+- Demo mode strips sit at the top of the page and never cover the app; demo ticket links explain instead of opening a page that doesn't exist.
 
 ## Changes from the single-file v2.11 export
 
