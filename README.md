@@ -12,7 +12,7 @@ It runs entirely in the browser. There is no server and no build step. The Fresh
 ## Demo mode (made-up data for testing)
 
 Open the site with `?demo=1` at the end of the address, for example
-https://hendricklarsson.github.io/sepro-helpdesk-management/?demo=1, or click **Try demo data** in the blue strip at the top (shown until an API key is saved).
+[https://hendricklarsson.github.io/sepro-helpdesk-management/?demo=1](https://hendricklarsson.github.io/sepro-helpdesk-manager/), or click **Try demo data** in the blue strip at the top (shown until an API key is saved).
 
 - Every section is filled with fictional data: 8 agents, 5 groups, automatic and manual rules, reference entries, about 140 tickets, SLA history and Daily Movement reports.
 - Freshdesk is faked inside the browser, so Start, Apply, Bulk Update, Search and the SLA report all work with no API key. Nothing is sent to Freshdesk.
