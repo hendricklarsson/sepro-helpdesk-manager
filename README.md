@@ -1,6 +1,6 @@
 # SEPRO Helpdesk Manager (v2.12)
 
-A static web app for the SEPRO Freshdesk helpdesk: Auto-Assigner, Rule Manager, SLA Reporter, Daily Movement and Staff Directory.
+A static web app for the SEPRO Freshdesk helpdesk: Auto-Assigner, Rule Manager, SLA Reporter, Daily Movement and Agent Directory.
 
 It runs entirely in the browser. There is no server and no build step. The Freshdesk API key and all data (rules, staff, SLA history) are saved in the browser's `localStorage` on each computer, never in this repository.
 
@@ -12,7 +12,7 @@ It runs entirely in the browser. There is no server and no build step. The Fresh
 ## Demo mode (made-up data for testing)
 
 Open the site with `?demo=1` at the end of the address, for example
-[https://hendricklarsson.github.io/sepro-helpdesk-manager/?demo=1](https://hendricklarsson.github.io/sepro-helpdesk-manager/), or click **Try demo data** in the blue strip at the top (shown until an API key is saved).
+[https://hendricklarsson.github.io/sepro-helpdesk-manager/?demo=1](https://hendricklarsson.github.io/sepro-helpdesk-manager/?demo=1), or click **Try demo data** in the blue strip at the top (shown until an API key is saved).
 
 - Every section is filled with fictional data: 8 agents, 5 groups, automatic and manual rules, reference entries, about 140 tickets, SLA history and Daily Movement reports.
 - Freshdesk is faked inside the browser, so Start, Apply, Bulk Update, Search and the SLA report all work with no API key. Nothing is sent to Freshdesk.
@@ -38,6 +38,8 @@ Tesseract.js (SLA screenshot OCR) and html2canvas (copy as image) are loaded fro
 
 ## v2.12 changes
 
+- Auto-Assigner has two columns (tickets to work on, and Done), with Rule Matched / No Rule Match switching and a Refresh button. The full list is in the in-app changelog (gear → Changelog).
+- Staff Directory is now Agent Directory. Daily Movement members can be dragged into a new order.
 - Renamed to SEPRO Helpdesk Manager.
 - Rule Manager: Upload, Download and Add buttons wrap on phones instead of running off the screen.
 - Demo mode strips sit at the top of the page and never cover the app; demo ticket links explain instead of opening a page that doesn't exist.
